@@ -1,0 +1,60 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "keyframe-service",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-07-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "vars": {
+    "ENVIRONMENT": "development"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SESSIONS",
+        "class_name": "SessionDurableObject"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SessionDurableObject"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "EVENT_QUEUE",
+        "queue": "keyframe-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "keyframe-events"
+      }
+    ]
+  },
+  "r2_buckets": [
+    {
+      "binding": "RUM_ARCHIVE",
+      "bucket_name": "keyframe-rum-archive"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "keyframe-control-plane",
+      "database_id": "replace-with-d1-database-id"
+    }
+  ],
+  "analytics_engine_datasets": [
+    {
+      "binding": "RUM_ANALYTICS",
+      "dataset": "keyframe_rum"
+    }
+  ]
+}

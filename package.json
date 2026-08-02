@@ -1,0 +1,22 @@
+{
+  "name": "keyframe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare-native application framework with observability built into its programming model.",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/cloudflare",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run build -w @keyframe/core && npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260731.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.118.0"
+  }
+}
